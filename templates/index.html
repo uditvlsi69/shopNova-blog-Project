@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ShopNova Blog & Comments</title>
+    <style>
+        body { font-family: sans-serif; background: #121212; color: white; padding: 20px; }
+        .container { max-width: 700px; margin: auto; }
+        .post-card { background: #1e1e1e; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #333; }
+        input, textarea { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: none; background: #2a2a2a; color: white; }
+        button { background: linear-gradient(135deg, #6c63ff, #ff6584); color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; }
+        .comment-box { margin-top: 15px; padding-top: 10px; border-top: 1px solid #444; }
+        .comment-item { background: #252525; padding: 5px 10px; margin-top: 5px; border-radius: 4px; font-size: 14px; color: #ccc; }
+        .delete-btn { background: #ff4757; font-size: 12px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ShopNova Blog Section</h1>
+        
+        <div class="post-card">
+            <h3>Create a New Post</h3>
+            <form action="/add" method="POST">
+                <input type="text" name="title" placeholder="Post Title" required>
+                <textarea name="content" rows="4" placeholder="Write your content here..." required></textarea>
+                <button type="submit">Publish Post</button>
+            </form>
+        </div>
+
+        <hr style="border: 0.5px solid #333;">
+
+        <div id="posts-list">
+            {% for post in posts %}
+            <div class="post-card">
+                <h2>{{ post.title }}</h2>
+                <p>{{ post.content }}</p>
+                
+                <div class="comment-box">
+                    <h4>Comments:</h4>
+                    {% for comment in post.comments %}
+                        <div class="comment-item">{{ comment.text }}</div>
+                    {% endfor %}
+                    
+                    <form action="/comment/{{ post.id }}" method="POST" style="margin-top: 10px;">
+                        <input type="text" name="comment" placeholder="Write a comment..." required style="width: 70%; display: inline-block;">
+                        <button type="submit" style="padding: 8px 15px;">Add</button>
+                    </form>
+                </div>
+
+                <a href="/delete/{{ post.id }}"><button class="delete-btn">Delete Post</button></a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
